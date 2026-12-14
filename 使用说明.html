@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打卡记录 · 使用说明</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1a1a1a; --sub:#6b6b70; --line:#e8e8ea;
+    --card:#f6f6f8; --accent:#0a84ff; --ok:#1e7a3e; --warn:#a9690b;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141416; --fg:#f2f2f7; --sub:#9a9aa0; --line:#2c2c30;
+      --card:#1c1c1f; --accent:#4c9fff; --ok:#6bd68e; --warn:#ffc46b;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+    font-size:15px; line-height:1.75;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:40px 22px 64px}
+  header{display:flex; gap:16px; align-items:center; margin-bottom:8px}
+  header img{width:56px; height:56px; border-radius:14px; flex:0 0 auto}
+  h1{font-size:24px; margin:0 0 4px; font-weight:600; letter-spacing:.2px}
+  header p{margin:0; color:var(--sub); font-size:14px}
+  .lead{
+    background:var(--card); border-radius:12px; padding:16px 18px;
+    margin:22px 0 30px; font-size:14px; color:var(--fg);
+  }
+  h2{
+    font-size:17px; font-weight:600; margin:34px 0 10px;
+    padding-top:16px; border-top:1px solid var(--line);
+  }
+  h2:first-of-type{border-top:none; padding-top:0}
+  h3{font-size:14px; font-weight:600; margin:18px 0 6px; color:var(--fg)}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0; padding-left:22px}
+  li{margin:5px 0}
+  code{
+    background:var(--card); border-radius:5px; padding:1px 6px;
+    font-family:"Cascadia Mono",Consolas,monospace; font-size:13px;
+  }
+  table{border-collapse:collapse; width:100%; margin:10px 0; font-size:14px}
+  th,td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--line)}
+  th{color:var(--sub); font-weight:500; font-size:13px}
+  .dot{
+    display:inline-block; width:11px; height:11px; border-radius:50%;
+    margin-right:8px; vertical-align:-1px;
+  }
+  .dot.b{background:var(--accent)}
+  .dot.g{background:#c9c9ce}
+  .dot.h{background:transparent; border:1.5px solid var(--accent)}
+  .dot.p{background:var(--warn)}
+  .dot.n{background:#8a8a8e; opacity:.45}
+  .kv{color:var(--sub); font-size:13px}
+  .q{margin:16px 0 4px; font-weight:600; font-size:14px}
+  .a{margin:0 0 10px; color:var(--sub); font-size:14px}
+  footer{
+    margin-top:44px; padding-top:16px; border-top:1px solid var(--line);
+    color:var(--sub); font-size:12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="app.png" alt="图标">
+    <div>
+      <h1>打卡记录</h1>
+      <p>每天问一次，别到月底才发现差几次。</p>
+    </div>
+  </header>
+
+  <div class="lead">
+    开启自启后，它会在登录 Windows 时弹出来，问你<b>昨天</b>和<b>今天</b>有没有打卡，
+    然后告诉你这个考核周期里<b>还差几次</b>、<b>还能歇几天</b>。
+    记录保存在本机。它只帮你记进度，实际打卡仍需自己完成。
+  </div>
+
+  <h2>一、第一次打开</h2>
+  <ol>
+    <li>把压缩包<b>整个解压</b>到一个文件夹。<code>打卡记录.exe</code> 和 <code>_internal</code> 必须待在一起，不要只把 exe 拖出来。</li>
+    <li>双击 <code>打卡记录.exe</code>。第一次启动会慢几秒，是正常的。</li>
+    <li>想在登录 Windows 后收到提醒，请在「设置」里确认「开机时自动启动」已勾选并保存。</li>
+    <li>点右上角「<b>设置</b>」，确认考核周期的<b>起止日期</b>和<b>目标次数</b>是否需要改。</li>
+    <li>这个周期里<b>已经打过卡的日子</b>，在下面的日历上一天一天点一下补上，进度立刻变准。</li>
+  </ol>
+
+  <h2>二、每天怎么用</h2>
+  <p>有待确认的日期时，窗口会显示相应的行，例如：</p>
+  <table>
+    <tr><td style="width:46%"><b>昨天</b>　12 月 13 日 · 周日</td><td>[ 打了 ]　[ 没打 ]</td></tr>
+    <tr><td><b>今天</b>　12 月 14 日 · 周一</td><td>[ 打了 ]　[ 没打 ]</td></tr>
+  </table>
+  <ul>
+    <li>点完一行，那一行会变成「已记为 打了」，按钮变灰，防止手抖点两遍。</li>
+    <li>两行都点完，窗口会自己关掉。</li>
+    <li>点错了不要紧：随时双击打开，在日历上再点一下就能改回来。</li>
+  </ul>
+  <p class="kv">特别提醒：早上刚开机还没去打卡，就先点「没打」；下午真的打了，回来在日历上点一下今天，改成打了就行。</p>
+
+  <h2>三、日历怎么看</h2>
+  <table>
+    <tr><td><span class="dot b"></span>蓝色实心圆</td><td>这一天打了卡</td></tr>
+    <tr><td><span class="dot g"></span>灰色实心圆</td><td>这一天明确没打</td></tr>
+    <tr><td><span class="dot h"></span>蓝色圆圈</td><td>今天</td></tr>
+    <tr><td><span class="dot n"></span>浅灰数字</td><td>不属于当前考核周期，点了只留痕、不计数</td></tr>
+    <tr><td><span class="dot p"></span>右上角小橙点</td><td>假期，不弹窗、不计入、不影响目标</td></tr>
+  </table>
+  <ul>
+    <li><b>点任意一天</b>就在「打了」和「没记录」之间切换；再点一次取消。</li>
+    <li>未来日期点不动 —— 还没发生的事不用提前记。</li>
+    <li>左上角 <code>‹</code> <code>›</code> 可以翻上个月、下个月。</li>
+  </ul>
+
+  <h2>四、导入学校发的表格</h2>
+  <p>学校会定期发一份打卡统计的 Excel，不用对着它一个个手点了：</p>
+  <ol>
+    <li>把 Excel 文件<b>直接拖到窗口里</b>，或者点右上角「<b>导入</b>」再选文件。</li>
+    <li>第一次要填一次<b>姓名</b>（和表格里写的完全一致）。填过一次就会记住，以后拖进去直接就导完了。</li>
+    <li>一次可以选<b>多个文件</b>，学校分批发也没关系。</li>
+    <li>同一人同一天在表里出现多条记录，<b>只算一次</b>。</li>
+  </ol>
+  <p class="kv">规则说明：表格里有的日期，以表格为准（原来记成「没打」的会被改成打了）；表格里没有的日期<b>不会动</b>，因为表格本身可能不完整。</p>
+
+  <h2>五、设置假期</h2>
+  <p>设置 → 假期区间 → 选开始和结束日期 → 点「添加」。</p>
+  <p>假期内的日子不弹窗、不计入次数，也不算进「还能歇几天」—— 不会因为放假害你误判来不及。</p>
+
+  <h2>六、换电脑 / 重装系统</h2>
+  <ol>
+    <li>旧电脑：设置 → <b>导出备份</b>，得到一个 <code>.json</code> 文件，存到网盘或 U 盘。</li>
+    <li>新电脑：装好软件后，设置 → <b>恢复备份</b>，选中那个文件。</li>
+  </ol>
+
+  <h2>七、数据存在哪</h2>
+  <p>一个纯文本文件，路径是：</p>
+  <p><code>%APPDATA%\DakaAssistant\data.json</code></p>
+  <p class="kv">把上面这行整个复制到文件资源管理器的地址栏，回车就能打开所在文件夹。它只在你本机有一份，不会上传。</p>
+
+  <h2>八、常见问题</h2>
+
+  <p class="q">双击后好久没反应？</p>
+  <p class="a">第一次启动要加载运行库，慢 2～4 秒是正常的。之后会快一些。</p>
+
+  <p class="q">被杀毒软件拦下来了？</p>
+  <p class="a">先暂停运行，核对下载来源与发布页上的 SHA-256 校验值，并使用安全软件检查文件。无法确认安全时请勿运行。</p>
+
+  <p class="q">开机时没有弹窗？</p>
+  <p class="a">依次检查：确认「开机时自动启动」已勾选并保存。休眠唤醒通常不会触发登录启动。假期、没有待确认日期或当天已经提醒过时，程序会跳过提醒。</p>
+
+  <p class="q">表格是 .xls 格式，导不进去？</p>
+  <p class="a">用 Excel 打开它，另存为 <code>.xlsx</code> 再导入。</p>
+
+  <p class="q">导入时提示「没找到记录」？</p>
+  <p class="a">核对姓名是否和表格里一字不差（别带空格）；如果班里有同名同学，把学号也填上。</p>
+
+  <p class="q">它问的日期范围不对？</p>
+  <p class="a">进设置，改「周期开始」「周期结束」和「目标次数」。学校改规则时不用等更新，自己调就行。</p>
+
+  <p class="q">怎么关掉开机自启？</p>
+  <p class="a">在「设置」里取消勾选「开机时自动启动」并保存。之后仍可双击程序手动打开。</p>
+
+  <footer>
+    打卡记录 · 使用说明<br>
+    数据不上传、不联网，只保存在本机。
+  </footer>
+
+</div>
+</body>
+</html>
